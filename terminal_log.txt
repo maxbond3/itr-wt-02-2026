@@ -1,0 +1,111 @@
+maxbond@honor:~/Applied_Informatics/ITRWT/itr-wt-02-2026$ docker compose build --no-cache
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+>>>> Executing external compose provider "/usr/bin/podman-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+STEP 1/9: FROM python:3.13-slim
+STEP 2/9: COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /uvx /bin/
+--> 78e805ef479a
+STEP 3/9: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     UV_PROJECT_ENVIRONMENT=/opt/venv     UV_LINK_MODE=copy     PATH="/opt/venv/bin:$PATH"
+--> cb9326c08bdf
+STEP 4/9: COPY pyproject.toml uv.lock .python-version ./
+--> 353e97651111
+STEP 5/9: RUN uv sync --frozen --no-install-project
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: /opt/venv
+Prepared 5 packages in 1.88s
+Installed 5 packages in 20ms
+ + certifi==2026.10.23
+ + charset-normalizer==3.5.2
+ + idna==3.20
+ + requests==2.34.2
+ + urllib3==2.8.0
+--> cd31bc22a6d8
+STEP 6/9: WORKDIR /app
+--> 001e8416339b
+STEP 7/9: RUN uv sync --frozen
+Checked 5 packages in 0.29ms
+--> 9ad2ed591a8f
+STEP 8/9: COPY . .
+--> d3b74d3a4138
+STEP 9/9: CMD ["sleep", "infinity"]
+COMMIT itr-wt-02-2026_app
+--> 402b5b168d7c
+Successfully tagged localhost/itr-wt-02-2026_app:latest
+402b5b168d7ca1c88e381a096c0c677a1f4cbea2cb7cc8d635e42bf337c90397
+maxbond@honor:~/Applied_Informatics/ITRWT/itr-wt-02-2026$ make up-d
+docker compose up -d --build
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+>>>> Executing external compose provider "/usr/bin/podman-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+STEP 1/9: FROM python:3.13-slim
+STEP 2/9: COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /uvx /bin/
+--> Using cache 78e805ef479a883c4d57ae46e511667e472fcfe11cff826988ab7bd574674a01
+--> 78e805ef479a
+STEP 3/9: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     UV_PROJECT_ENVIRONMENT=/opt/venv     UV_LINK_MODE=copy     PATH="/opt/venv/bin:$PATH"
+--> Using cache cb9326c08bdfe6ad552920032dd004b5a66cacfa604921345e1c1df264ad04e9
+--> cb9326c08bdf
+STEP 4/9: COPY pyproject.toml uv.lock .python-version ./
+--> Using cache 353e97651111a6eb8ed2639b4180934099f435066ca6e8f624b63a44b6a34a95
+--> 353e97651111
+STEP 5/9: RUN uv sync --frozen --no-install-project
+--> Using cache cd31bc22a6d81cf05852fb3559e01f90558eb230d51e5a60f7ad97ade8395e61
+--> cd31bc22a6d8
+STEP 6/9: WORKDIR /app
+--> Using cache 001e8416339b99b8c6774828ff5fab7fb7944d693e96a59908feb29f51eda07a
+--> 001e8416339b
+STEP 7/9: RUN uv sync --frozen
+--> Using cache 9ad2ed591a8f110a2b3408647bce7e50a7c89e5968d05c318eb9b4cf676da689
+--> 9ad2ed591a8f
+STEP 8/9: COPY . .
+--> Using cache d3b74d3a4138f6fca82a60a2651414bad91d61c7707f801bd7b538b60325f451
+--> d3b74d3a4138
+STEP 9/9: CMD ["sleep", "infinity"]
+--> Using cache 402b5b168d7ca1c88e381a096c0c677a1f4cbea2cb7cc8d635e42bf337c90397
+COMMIT itr-wt-02-2026_app
+--> 402b5b168d7c
+Successfully tagged localhost/itr-wt-02-2026_app:latest
+402b5b168d7ca1c88e381a096c0c677a1f4cbea2cb7cc8d635e42bf337c90397
+itr-wt-02-2026_app_1
+maxbond@honor:~/Applied_Informatics/ITRWT/itr-wt-02-2026$ make exec
+docker compose run --rm --no-deps app bash
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+>>>> Executing external compose provider "/usr/bin/podman-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+root@d552a36d9a79:/app# python main.py
+Иван Иванов пишет: некоторый текст
+Анна Петрова комментирует пост 'некоторый текст': Отличный пост!
+root@d552a36d9a79:/app# exit
+exit
+maxbond@honor:~/Applied_Informatics/ITRWT/itr-wt-02-2026$ make up-d
+docker compose up -d --build
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+>>>> Executing external compose provider "/usr/bin/podman-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+STEP 1/9: FROM python:3.13-slim
+STEP 2/9: COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /uvx /bin/
+--> Using cache 78e805ef479a883c4d57ae46e511667e472fcfe11cff826988ab7bd574674a01
+--> 78e805ef479a
+STEP 3/9: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     UV_PROJECT_ENVIRONMENT=/opt/venv     UV_LINK_MODE=copy     PATH="/opt/venv/bin:$PATH"
+--> Using cache cb9326c08bdfe6ad552920032dd004b5a66cacfa604921345e1c1df264ad04e9
+--> cb9326c08bdf
+STEP 4/9: COPY pyproject.toml uv.lock .python-version ./
+--> Using cache 353e97651111a6eb8ed2639b4180934099f435066ca6e8f624b63a44b6a34a95
+--> 353e97651111
+STEP 5/9: RUN uv sync --frozen --no-install-project
+--> Using cache cd31bc22a6d81cf05852fb3559e01f90558eb230d51e5a60f7ad97ade8395e61
+--> cd31bc22a6d8
+STEP 6/9: WORKDIR /app
+--> Using cache 001e8416339b99b8c6774828ff5fab7fb7944d693e96a59908feb29f51eda07a
+--> 001e8416339b
+STEP 7/9: RUN uv sync --frozen
+--> Using cache 9ad2ed591a8f110a2b3408647bce7e50a7c89e5968d05c318eb9b4cf676da689
+--> 9ad2ed591a8f
+STEP 8/9: COPY . .
+--> b9ee3dbb838c
+STEP 9/9: CMD ["sleep", "infinity"]
+COMMIT itr-wt-02-2026_app
+--> b0aefa3b3411
+Successfully tagged localhost/itr-wt-02-2026_app:latest
+b0aefa3b341110f3689332886ca16728adcc5f032ec75a1e2ad418e15ae3b51e
+itr-wt-02-2026_app_1
+maxbond@honor:~/Applied_Informatics/ITRWT/itr-wt-02-2026$
