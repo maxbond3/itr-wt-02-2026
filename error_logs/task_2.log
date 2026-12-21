@@ -1,0 +1,51 @@
+(itr-wt-02-2026) root@c1c0941c98f7:/app# pytest
+============================================================ test session starts =============================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 25 items                                                                                                                           
+
+tests/commands/test_arguments.py .........FFF.                                                                                         [ 52%]
+tests/commands/test_create_user_command.py ....                                                                                        [ 68%]
+tests/repositories/users/test_in_memory_users_repository.py ....                                                                       [ 84%]
+tests/repositories/users/test_sqlite_users_repository.py ....                                                                          [100%]
+
+================================================================== FAILURES ==================================================================
+______________________________________________ test_it_returns_default_when_argument_is_absent _______________________________________________
+
+    def test_it_returns_default_when_argument_is_absent() -> None:
+        arguments = Arguments({})
+    
+>       assert arguments.get("missing_key", default="x") == "x"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Arguments.get() got an unexpected keyword argument 'default'
+
+tests/commands/test_arguments.py:48: TypeError
+______________________________________ test_it_returns_none_when_default_is_none_and_argument_is_absent ______________________________________
+
+    def test_it_returns_none_when_default_is_none_and_argument_is_absent() -> None:
+        arguments = Arguments({})
+    
+>       assert arguments.get("missing_key", default=None) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Arguments.get() got an unexpected keyword argument 'default'
+
+tests/commands/test_arguments.py:54: TypeError
+_______________________________________ test_it_returns_argument_value_instead_of_default_when_present _______________________________________
+
+    def test_it_returns_argument_value_instead_of_default_when_present() -> None:
+        arguments = Arguments({"some_key": "actual_value"})
+    
+>       assert arguments.get("some_key", default="x") == "actual_value"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Arguments.get() got an unexpected keyword argument 'default'
+
+tests/commands/test_arguments.py:60: TypeError
+========================================================== short test summary info ===========================================================
+FAILED tests/commands/test_arguments.py::test_it_returns_default_when_argument_is_absent - TypeError: Arguments.get() got an unexpected keyword argument 'default'
+FAILED tests/commands/test_arguments.py::test_it_returns_none_when_default_is_none_and_argument_is_absent - TypeError: Arguments.get() got an unexpected keyword argument 'default'
+FAILED tests/commands/test_arguments.py::test_it_returns_argument_value_instead_of_default_when_present - TypeError: Arguments.get() got an unexpected keyword argument 'default'
+======================================================== 3 failed, 22 passed in 0.19s ========================================================
+(itr-wt-02-2026) root@c1c0941c98f7:/app# 

@@ -2,6 +2,9 @@ from collections.abc import Mapping, Iterable
 
 from blog.exceptions import ArgumentException
 
+_UNSET = object()
+
+
 class Arguments:
     def __init__(self, arguments: Mapping[object, object]) -> None:
         self._arguments: dict[str, str] = {}
@@ -25,8 +28,10 @@ class Arguments:
 
         return Arguments(arguments)
 
-    def get(self, name: str):
+    def get(self, name: str, default: str | None | object = _UNSET) -> str | None:
         if name not in self._arguments:
-            raise  ArgumentException(f"No such argument: {name}")
+            if default is _UNSET:
+                raise  ArgumentException(f"No such argument: {name}")
+            return default
 
         return self._arguments[name]

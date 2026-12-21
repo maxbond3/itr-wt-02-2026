@@ -3,11 +3,13 @@ import pytest
 from blog.commands.arguments import Arguments
 from blog.exceptions import ArgumentException
 
+
 def test_it_throws_an_exception_when_argument_is_absent() -> None:
     arguments = Arguments({})
 
     with pytest.raises(ArgumentException, match="No such argument: some_key"):
         arguments.get("some_key")
+
 
 @pytest.mark.parametrize(
     ("input_value", "expected_value"),
@@ -25,14 +27,42 @@ def test_it_returns_argument_value_by_name(input_value: object, expected_value: 
 
     assert arguments.get("some_key") == expected_value
 
+
 def test_it_skips_empty_values() -> None:
     arguments = Arguments({"some_key": "   "})
 
     with pytest.raises(ArgumentException):
         arguments.get("some_key")
 
+
 def test_it_parses_argv() -> None:
     arguments = Arguments.from_argv(["username=ivan", "garbage", "password=a=b"])
 
     assert arguments.get("username") == "ivan"
     assert arguments.get("password") == "a=b"
+
+
+def test_it_returns_default_when_argument_is_absent() -> None:
+    arguments = Arguments({})
+
+    assert arguments.get("missing_key", default="x") == "x"
+
+
+def test_it_returns_none_when_default_is_none_and_argument_is_absent() -> None:
+    arguments = Arguments({})
+
+    assert arguments.get("missing_key", default=None) is None
+
+
+def test_it_returns_argument_value_instead_of_default_when_present() -> None:
+    arguments = Arguments({"some_key": "actual_value"})
+
+    assert arguments.get("some_key", default="x") == "actual_value"
+
+
+def test_it_keeps_zero_and_skips_empty_value_in_from_argv() -> None:
+    arguments = Arguments.from_argv(["n=0", "e="])
+
+    assert arguments.get("n") == "0"
+    with pytest.raises(ArgumentException, match="No such argument: e"):
+        arguments.get("e")
