@@ -62,7 +62,10 @@ class Request:
             raise HttpException(f"No such field: {field}")
 
         value = data[field]
-        if value is None or (isinstance(value, str) and not value.strip()):
+        if not isinstance(value, str):
+            raise HttpException(f"Field must be a string: {field}")
+
+        if not value.strip():
             raise HttpException(f"Empty field: {field}")
 
         return value

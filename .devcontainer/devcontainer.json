@@ -1,0 +1,7 @@
+{
+  "name": "ITRWT Dev",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/app",
+  "overrideCommand": true
+}
