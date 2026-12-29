@@ -1,5 +1,8 @@
+import hashlib
+
 from blog.person.name import Name
 from blog.user import User
+from blog.uuid import UUID
 
 
 def make_user() -> User:
@@ -10,11 +13,25 @@ def test_it_does_not_store_plain_password() -> None:
     user = make_user()
 
     assert user.hashed_password != "secret"
-    assert len(user.hashed_password) == 64
+    parts = user.hashed_password.split("$")
+    assert len(parts) == 6
+    assert parts[0] == "scrypt"
+    assert parts[1:4] == ["16384", "8", "1"]
+    assert len(parts[4]) == 32
+    assert len(parts[5]) == 128
 
 
 def test_it_checks_password() -> None:
     user = make_user()
+
+    assert user.check_password("secret") is True
+    assert user.check_password("wrong") is False
+
+
+def test_it_checks_legacy_sha256_password() -> None:
+    uuid = UUID.random()
+    legacy_hash = hashlib.sha256(f"{uuid}secret".encode()).hexdigest()
+    user = User(uuid, "ivan", legacy_hash, Name("Ivan", "Ivanov"))
 
     assert user.check_password("secret") is True
     assert user.check_password("wrong") is False

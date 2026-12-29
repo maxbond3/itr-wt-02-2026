@@ -1,5 +1,5 @@
 from blog.auth_token import AuthToken
-from blog.exceptions import AuthTokenRepositoryException
+from blog.exceptions import AuthTokenRepositoryException, PostNotFoundException
 from blog.post import Post
 from blog.repositories.auth_tokens.interface import AuthTokensRepository
 from blog.repositories.posts.interface import PostsRepository
@@ -18,6 +18,11 @@ class InMemoryAuthTokensRepository(AuthTokensRepository):
             raise AuthTokenRepositoryException(f"Cannot find token: {token}")
         return self.tokens[token]
 
+    def delete(self, token: str) -> None:
+        if token not in self.tokens:
+            raise AuthTokenRepositoryException(f"Cannot find token: {token}")
+        del self.tokens[token]
+
 
 class InMemoryPostsRepository(PostsRepository):
     def __init__(self) -> None:
@@ -25,3 +30,13 @@ class InMemoryPostsRepository(PostsRepository):
 
     def save(self, post: Post) -> None:
         self.posts[post.uuid] = post
+
+    def get(self, uuid: UUID) -> Post:
+        if uuid not in self.posts:
+            raise PostNotFoundException(f"Post not found: {uuid}")
+        return self.posts[uuid]
+
+    def delete(self, uuid: UUID) -> None:
+        if uuid not in self.posts:
+            raise PostNotFoundException(f"Post not found: {uuid}")
+        del self.posts[uuid]

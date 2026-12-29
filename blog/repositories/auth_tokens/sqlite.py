@@ -38,3 +38,12 @@ class SqliteAuthTokensRepository(AuthTokensRepository):
 
         token_value, user_uuid, expires_on = row
         return AuthToken(token_value, UUID(user_uuid), datetime.fromisoformat(expires_on))
+
+    def delete(self, token: str) -> None:
+        cursor = self._connection.execute(
+            "DELETE FROM tokens WHERE token = :token",
+            {"token": token},
+        )
+        self._connection.commit()
+        if cursor.rowcount == 0:
+            raise AuthTokenRepositoryException(f"Cannot find token: {token}")
